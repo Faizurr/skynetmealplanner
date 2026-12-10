@@ -38,6 +38,17 @@ class EnrollmentCaptureTest {
     }
 
     @Test
+    fun `a smaller face in the background does not block the employee in front`() {
+        val c = EnrollmentCapture()
+        val employee = face(x = 200f, size = 240f)
+        // Manager beside the tablet / poster behind: under 2/3 of the width → ignored.
+        val ok = assertIs<SampleCheck.Ok>(c.checkDetections(listOf(face(x = 20f, size = 150f), employee)))
+        assertEquals(employee, ok.face)
+        // Someone at almost the same distance is still refused.
+        assertEquals(SampleIssue.MULTIPLE_FACES, assertIs<SampleCheck.Rejected>(c.checkDetections(listOf(employee, face(x = 20f, size = 200f)))).issue)
+    }
+
+    @Test
     fun `blurry samples are rejected`() {
         val c = EnrollmentCapture()
         assertEquals(SampleIssue.BLURRY, assertIs<SampleCheck.Rejected>(c.offer(face(), person, 12.0)).issue)

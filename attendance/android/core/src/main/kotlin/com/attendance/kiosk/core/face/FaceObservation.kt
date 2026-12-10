@@ -72,15 +72,23 @@ sealed interface FrameGateResult {
     data class Rejected(val guidance: Guidance) : FrameGateResult
 }
 
-/** Applies the single-face and minimum-size rules to a frame's detections. */
+/**
+ * Applies the single-face and minimum-size rules to a frame's detections.
+ *
+ * Smaller faces in the background (someone walking past, the manager beside the tablet, a poster)
+ * are ignored when the main face is clearly closer: at least [DOMINANCE] times their area, i.e.
+ * 1.5× as wide. Two people at a similar distance are still refused, so nobody is matched by mistake.
+ */
 object FrameGate {
+    const val DOMINANCE = 2.25f
+
     fun check(faces: List<FaceObservation>, minFacePx: Float, minScore: Float = 0f): FrameGateResult {
-        val confident = faces.filter { it.score >= minScore }
+        val confident = faces.filter { it.score >= minScore }.sortedByDescending { it.area }
+        val main = confident.firstOrNull() ?: return FrameGateResult.Rejected(Guidance.POSITION_FACE)
         return when {
-            confident.isEmpty() -> FrameGateResult.Rejected(Guidance.POSITION_FACE)
-            confident.size > 1 -> FrameGateResult.Rejected(Guidance.ONE_PERSON_ONLY)
-            confident[0].shorterSide < minFacePx -> FrameGateResult.Rejected(Guidance.COME_CLOSER)
-            else -> FrameGateResult.Usable(confident[0])
+            confident.size > 1 && main.area < DOMINANCE * confident[1].area -> FrameGateResult.Rejected(Guidance.ONE_PERSON_ONLY)
+            main.shorterSide < minFacePx -> FrameGateResult.Rejected(Guidance.COME_CLOSER)
+            else -> FrameGateResult.Usable(main)
         }
     }
 }

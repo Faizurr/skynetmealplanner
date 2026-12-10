@@ -16,7 +16,7 @@ enum class EnrollPose(val instruction: String) {
 
 enum class SampleIssue(val message: String) {
     NO_FACE("No face found. Ask the employee to face the screen."),
-    MULTIPLE_FACES("More than one face is visible. Only the employee should be in frame."),
+    MULTIPLE_FACES("Another face is in view. After tapping Capture, step out of the camera's view; only the employee should be in front of the tablet."),
     TOO_SMALL("The face is too small. Ask the employee to come closer."),
     BLURRY("The image is blurry. Hold still, improve the lighting and try again."),
     DIFFERENT_PERSON("This sample doesn't look like the earlier ones. Make sure it's the same person."),
