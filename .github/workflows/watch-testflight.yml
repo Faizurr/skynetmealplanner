@@ -1,0 +1,96 @@
+# Builds, signs and uploads EmberKoi to TestFlight from a free GitHub-hosted Mac.
+# Run it from the GitHub website: Actions → "Watch app – send to TestFlight" → Run workflow.
+# Needs a paid Apple Developer Program membership and these repository secrets:
+#   APPLE_TEAM_ID, APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8, APP_BUNDLE_ID, REDDIT_CLIENT_ID
+name: Watch app – send to TestFlight
+
+on:
+  workflow_dispatch:
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: EmberKoi
+    env:
+      KEY_PATH: ${{ runner.temp }}/AuthKey.p8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          P8: ${{ secrets.APPSTORE_KEY_P8 }}
+          BUNDLE: ${{ secrets.APP_BUNDLE_ID }}
+          CLIENT: ${{ secrets.REDDIT_CLIENT_ID }}
+        run: |
+          missing=0
+          for name in TEAM KEY_ID ISSUER P8 BUNDLE CLIENT; do
+            if [ -z "${!name}" ]; then echo "::error::Missing secret for $name"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Install App Store Connect key
+        env:
+          P8: ${{ secrets.APPSTORE_KEY_P8 }}
+        run: printf '%s\n' "$P8" > "$KEY_PATH"
+
+      - name: Archive (signed)
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          BUNDLE: ${{ secrets.APP_BUNDLE_ID }}
+          CLIENT: ${{ secrets.REDDIT_CLIENT_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project EmberKoi.xcodeproj \
+            -scheme EmberKoi \
+            -configuration Release \
+            -destination 'generic/platform=watchOS' \
+            -archivePath build/EmberKoi.xcarchive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER" \
+            DEVELOPMENT_TEAM="$TEAM" \
+            APP_BUNDLE_ID="$BUNDLE" \
+            REDDIT_CLIENT_ID="$CLIENT" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            | xcbeautify --renderer github-actions
+
+      - name: Upload to TestFlight
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+        run: |
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath build/EmberKoi.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER"
+          echo "Uploaded build ${{ github.run_number }}. It appears in TestFlight after Apple finishes processing (usually 5–20 minutes)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove key
+        if: always()
+        run: rm -f "$KEY_PATH"

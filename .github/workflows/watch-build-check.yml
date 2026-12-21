@@ -1,0 +1,36 @@
+# Compiles EmberKoi on a free GitHub-hosted Mac on every push. No Apple account needed.
+name: Watch app – build check
+
+on:
+  push:
+    branches: [claude/serene-pascal-dinyw9, main]
+    paths: ["EmberKoi/**", ".github/workflows/watch-*.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: EmberKoi
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: xcodebuild -version && xcodebuild -showsdks | grep -i watch
+
+      - name: Core tests
+        run: swift test --package-path Packages/RedditCore
+
+      - name: Build for watchOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project EmberKoi.xcodeproj \
+            -scheme EmberKoi \
+            -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
