@@ -1,0 +1,18 @@
+// EmberKoi build configuration.
+// NOTE: in .xcconfig files "//" starts a comment, which is why only the URL *scheme* lives here.
+
+APP_DISPLAY_NAME = EmberKoi
+APP_BUNDLE_ID = app.emberkoi.watch
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Your Apple Developer Team ID (Xcode › Settings › Accounts), e.g. ABCDE12345.
+DEVELOPMENT_TEAM =
+
+// Reddit "installed app" client ID from https://www.reddit.com/prefs/apps
+// Set its redirect URI to:  emberkoi://oauth
+REDDIT_CLIENT_ID = YOUR_CLIENT_ID
+REDDIT_REDIRECT_SCHEME = emberkoi
+
+// Optional: keep secrets out of git by putting overrides in Config/Local.xcconfig (git-ignored).
+#include? "Local.xcconfig"

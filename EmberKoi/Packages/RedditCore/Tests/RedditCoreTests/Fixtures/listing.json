@@ -1,0 +1,52 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": "t3_next",
+    "children": [
+      {"kind": "t3", "data": {
+        "name": "t3_video1", "is_video": true, "is_self": false, "over_18": false,
+        "url": "https://v.redd.it/abc123",
+        "secure_media": {"reddit_video": {
+          "fallback_url": "https://v.redd.it/abc123/DASH_1080.mp4?source=fallback",
+          "hls_url": "https://v.redd.it/abc123/HLSPlaylist.m3u8", "width": 1080, "height": 1920, "is_gif": false, "duration": 12}},
+        "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg?a=1&b=2", "width": 1080, "height": 1920},
+          "resolutions": [
+            {"url": "https://preview.redd.it/p1_108.jpg", "width": 108, "height": 192},
+            {"url": "https://preview.redd.it/p1_320.jpg", "width": 320, "height": 568},
+            {"url": "https://preview.redd.it/p1_640.jpg", "width": 640, "height": 1136}]}]}
+      }},
+      {"kind": "t3", "data": {
+        "name": "t3_self", "is_self": true, "url": "https://www.reddit.com/r/x/comments/self"
+      }},
+      {"kind": "t3", "data": {
+        "name": "t3_gif", "is_self": false, "url": "https://i.redd.it/funny.gif", "over_18": true,
+        "preview": {"images": [{"source": {"url": "https://preview.redd.it/funny.gif", "width": 400, "height": 300},
+          "resolutions": [],
+          "variants": {"mp4": {"source": {"url": "https://preview.redd.it/funny.gif?format=mp4&s=sig", "width": 400, "height": 300}}}}]}
+      }},
+      {"kind": "t3", "data": {
+        "name": "t3_imgur", "is_self": false, "url_overridden_by_dest": "http://i.imgur.com/Zap.gifv", "url": "http://i.imgur.com/Zap.gifv"
+      }},
+      {"kind": "t3", "data": {
+        "name": "t3_image", "is_self": false, "url": "https://i.redd.it/photo.jpg",
+        "preview": {"images": [{"source": {"url": "https://preview.redd.it/photo.jpg", "width": 800, "height": 600}}]}
+      }},
+      {"kind": "t3", "data": {
+        "name": "t3_xpost", "is_self": false, "url": "/r/videos/comments/orig", "media": null,
+        "crosspost_parent_list": [{
+          "name": "t3_orig", "is_video": true, "over_18": false,
+          "media": {"reddit_video": {"fallback_url": "https://v.redd.it/orig/DASH_480.mp4?source=fallback", "width": 854, "height": 480}}
+        }]
+      }},
+      {"kind": "t3", "data": {
+        "name": "t3_external", "is_self": false, "url": "https://redgifs.com/watch/thing",
+        "preview": {"reddit_video_preview": {"fallback_url": "https://v.redd.it/ext/DASH_720.mp4", "width": 720, "height": 720, "is_gif": true}}
+      }},
+      {"kind": "t3", "data": {"name": 12345}},
+      {"kind": "t3", "data": {
+        "name": "t3_video1", "is_video": true,
+        "media": {"reddit_video": {"fallback_url": "https://v.redd.it/abc123/DASH_1080.mp4"}}
+      }}
+    ]
+  }
+}

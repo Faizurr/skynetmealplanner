@@ -1,0 +1,71 @@
+name: EmberKoi
+options:
+  bundleIdPrefix: app.emberkoi
+  deploymentTarget:
+    watchOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  xcodeVersion: "26.0"
+
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+packages:
+  RedditCore:
+    path: Packages/RedditCore
+
+targets:
+  EmberKoi:
+    type: application
+    platform: watchOS
+    sources:
+      - path: EmberKoi
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: RedditCore
+    info:
+      path: EmberKoi/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKWatchOnly: true
+        WKRunsIndependentlyOfCompanionApp: true
+        RedditClientID: $(REDDIT_CLIENT_ID)
+        RedditRedirectScheme: $(REDDIT_REDIRECT_SCHEME)
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_NAME: EmberKoi
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "4"
+        SDKROOT: watchos
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+schemes:
+  EmberKoi:
+    build:
+      targets:
+        EmberKoi: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    archive:
+      config: Release

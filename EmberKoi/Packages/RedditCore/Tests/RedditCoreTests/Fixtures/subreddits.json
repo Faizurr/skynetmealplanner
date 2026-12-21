@@ -1,0 +1,5 @@
+{"kind": "Listing", "data": {"after": null, "children": [
+  {"kind": "t5", "data": {"display_name": "zebras", "community_icon": "", "icon_img": "https://b.thumbs.redditmedia.com/z.png", "over18": false}},
+  {"kind": "t5", "data": {"display_name": "Aww", "community_icon": "https://styles.redditmedia.com/aww.png?s=1", "over18": false}},
+  {"kind": "t5", "data": {"display_name": "spicy", "over18": true}}
+]}}

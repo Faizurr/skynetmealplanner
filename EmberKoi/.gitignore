@@ -1,0 +1,6 @@
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+Packages/RedditCore/.build/
