@@ -14,6 +14,8 @@
 		2557800CCEDD006AEFE5C99D /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0AAA05D90AF6A988CCF9A04 /* Keychain.swift */; };
 		2A638FD353B26F628DB1BA70 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BF73985620B0BEE464CFE0E /* Palette.swift */; };
 		61477FF1BCE976CEE67E139E /* FeedModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E7FF2C3D05A79CDF3D8923 /* FeedModel.swift */; };
+		6199A05ACC4EED718596241A /* EmberKoi.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D4E304133C0D63A48F09C693 /* EmberKoi.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6E229A1CD912913B136C98F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DCD2BDE59CAE8BE345CBD36A /* Assets.xcassets */; };
 		77179E5DFEB7BBE370AE7D22 /* EmberKoiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0A83E202901AB31AA6B677 /* EmberKoiApp.swift */; };
 		8EFDEA02B53E79A9B994752F /* FeedPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D5F152EBC2A617AE933C20 /* FeedPager.swift */; };
 		9249CAE7201199824F93AF98 /* PlayerPool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347CCB1665BFEA4C4DB7EAD9 /* PlayerPool.swift */; };
@@ -25,15 +27,42 @@
 		DD63F0F4C2264453865B5744 /* PINVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969F0BCBBE507653F9B7F602 /* PINVault.swift */; };
 		E99EC7BFABB69077D2557CF2 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F440C8AF3A59D8238460D84A /* AppConfig.swift */; };
 		F9DB1A75052F3650C3423C77 /* VideoCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C05D59DD669FC50AE974089 /* VideoCell.swift */; };
+		FAD9B74B240E61C8E2C9D655 /* PhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5237FED1C0F1B7FAC577587A /* PhoneApp.swift */; };
 		FC2EB5353E4458D20B513B97 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CD30E41D0D1C24CB45C6EF8 /* Theme.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		BC1C162B9F3F9E5E3A5714A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A4BB5FF9915911B25410663 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5823DF675010183E90F6D0D2;
+			remoteInfo = EmberKoi;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		99D79278273C6B8315BA3C5C /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				6199A05ACC4EED718596241A /* EmberKoi.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1CCDE8863277C47CCF1615FA /* LockViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockViews.swift; sourceTree = "<group>"; };
+		21DDE9A46B4483AFE3201908 /* EmberKoiPhone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EmberKoiPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		347CCB1665BFEA4C4DB7EAD9 /* PlayerPool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerPool.swift; sourceTree = "<group>"; };
 		377FB56763D9667B7206633A /* PINPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINPad.swift; sourceTree = "<group>"; };
 		3C05D59DD669FC50AE974089 /* VideoCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCell.swift; sourceTree = "<group>"; };
 		407FBA02F1CD5B22F3C427E4 /* FeedScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedScreen.swift; sourceTree = "<group>"; };
+		5237FED1C0F1B7FAC577587A /* PhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneApp.swift; sourceTree = "<group>"; };
 		6BF73985620B0BEE464CFE0E /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		6CD30E41D0D1C24CB45C6EF8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		7E1802C84D8D869ED0385743 /* RedditCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RedditCore; path = Packages/RedditCore; sourceTree = SOURCE_ROOT; };
@@ -47,6 +76,7 @@
 		D0D5F152EBC2A617AE933C20 /* FeedPager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPager.swift; sourceTree = "<group>"; };
 		D4E304133C0D63A48F09C693 /* EmberKoi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EmberKoi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB535DC3C51F4567907B74FD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DCD2BDE59CAE8BE345CBD36A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DD96EAFC1949F339BF7E67D0 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		F0AAA05D90AF6A988CCF9A04 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		F440C8AF3A59D8238460D84A /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
@@ -138,6 +168,7 @@
 			isa = PBXGroup;
 			children = (
 				D4E304133C0D63A48F09C693 /* EmberKoi.app */,
+				21DDE9A46B4483AFE3201908 /* EmberKoiPhone.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -158,8 +189,18 @@
 				61AC8B230599BD05311159B7 /* Config */,
 				470783FD69F7605CF8381F03 /* EmberKoi */,
 				5099DACDAA31CF4ED42FC8BC /* Packages */,
+				82AF55603AABBE65A3E2B407 /* Phone */,
 				61C7270E1ABAD2F6A880DA52 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		82AF55603AABBE65A3E2B407 /* Phone */ = {
+			isa = PBXGroup;
+			children = (
+				DCD2BDE59CAE8BE345CBD36A /* Assets.xcassets */,
+				5237FED1C0F1B7FAC577587A /* PhoneApp.swift */,
+			);
+			path = Phone;
 			sourceTree = "<group>";
 		};
 		BABB3A343EEEFDA03665A0DD /* Onboarding */ = {
@@ -182,6 +223,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		3F826A901FA5EB058903E644 /* EmberKoiPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8C0BDE59D53FAC62CD5BA18 /* Build configuration list for PBXNativeTarget "EmberKoiPhone" */;
+			buildPhases = (
+				CE94692289C68A330FF2F4CB /* Sources */,
+				36CECD96AD76F1816BC944D7 /* Resources */,
+				99D79278273C6B8315BA3C5C /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BF51D8108821D1114665BBB6 /* PBXTargetDependency */,
+			);
+			name = EmberKoiPhone;
+			packageProductDependencies = (
+			);
+			productName = EmberKoiPhone;
+			productReference = 21DDE9A46B4483AFE3201908 /* EmberKoiPhone.app */;
+			productType = "com.apple.product-type.application";
+		};
 		5823DF675010183E90F6D0D2 /* EmberKoi */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8236D78177F4B3A09D20D028 /* Build configuration list for PBXNativeTarget "EmberKoi" */;
@@ -211,6 +272,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					3F826A901FA5EB058903E644 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					5823DF675010183E90F6D0D2 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -235,6 +300,7 @@
 			projectRoot = "";
 			targets = (
 				5823DF675010183E90F6D0D2 /* EmberKoi */,
+				3F826A901FA5EB058903E644 /* EmberKoiPhone */,
 			);
 		};
 /* End PBXProject section */
@@ -248,9 +314,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		36CECD96AD76F1816BC944D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E229A1CD912913B136C98F4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		CE94692289C68A330FF2F4CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FAD9B74B240E61C8E2C9D655 /* PhoneApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F591CF187CEEAA417445137E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -277,7 +359,30 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		BF51D8108821D1114665BBB6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5823DF675010183E90F6D0D2 /* EmberKoi */;
+			targetProxy = BC1C162B9F3F9E5E3A5714A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		241AF7624F06CB20F47C4353 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Phone/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_NAME = EmberKoi;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		6A78BDE548AE25BC6A7D5B65 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = ADC236067C9A606CD7F97A4B /* App.xcconfig */;
@@ -285,10 +390,25 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				SDKROOT = watchos;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
 				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		74DDB675E9F9D11E634186BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Phone/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_NAME = EmberKoi;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -300,7 +420,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = EmberKoi/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp";
 				PRODUCT_NAME = EmberKoi;
 				SDKROOT = watchos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -318,7 +438,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = EmberKoi/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp";
 				PRODUCT_NAME = EmberKoi;
 				SDKROOT = watchos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -335,7 +455,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				SDKROOT = watchos;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
 				WATCHOS_DEPLOYMENT_TARGET = 26.0;
@@ -359,6 +479,15 @@
 			buildConfigurations = (
 				8F54DFA9E47A28657D85217A /* Debug */,
 				9DD7D5E104FAB6FD9E0D0A70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E8C0BDE59D53FAC62CD5BA18 /* Build configuration list for PBXNativeTarget "EmberKoiPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74DDB675E9F9D11E634186BB /* Debug */,
+				241AF7624F06CB20F47C4353 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

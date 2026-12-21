@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: app.emberkoi
   deploymentTarget:
     watchOS: "26.0"
+    iOS: "26.0"
   createIntermediateGroups: true
   developmentLanguage: en
   xcodeVersion: "26.0"
@@ -40,7 +41,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
-        WKWatchOnly: true
+        WKCompanionAppBundleIdentifier: $(APP_BUNDLE_ID)
         WKRunsIndependentlyOfCompanionApp: true
         RedditClientID: $(REDDIT_CLIENT_ID)
         RedditRedirectScheme: $(REDDIT_REDIRECT_SCHEME)
@@ -48,7 +49,7 @@ targets:
     settings:
       base:
         PRODUCT_NAME: EmberKoi
-        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).watchkitapp
         TARGETED_DEVICE_FAMILY: "4"
         SDKROOT: watchos
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -59,6 +60,35 @@ targets:
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         SWIFT_EMIT_LOC_STRINGS: YES
 
+  # Tiny iPhone carrier that embeds the watch app (needed by free sideloading tools and TestFlight).
+  EmberKoiPhone:
+    type: application
+    platform: iOS
+    sources:
+      - path: Phone
+        excludes:
+          - Info.plist
+    dependencies:
+      - target: EmberKoi
+    info:
+      path: Phone/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_NAME: EmberKoi
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        SDKROOT: iphoneos
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+
 schemes:
   EmberKoi:
     build:
@@ -67,6 +97,14 @@ schemes:
     run:
       config: Debug
     test:
+      config: Debug
+    archive:
+      config: Release
+  EmberKoiPhone:
+    build:
+      targets:
+        EmberKoiPhone: all
+    run:
       config: Debug
     archive:
       config: Release

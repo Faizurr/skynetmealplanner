@@ -50,9 +50,9 @@ jobs:
           set -o pipefail
           xcodebuild archive \
             -project EmberKoi.xcodeproj \
-            -scheme EmberKoi \
+            -scheme EmberKoiPhone \
             -configuration Release \
-            -destination 'generic/platform=watchOS' \
+            -destination 'generic/platform=iOS' \
             -archivePath build/EmberKoi.xcarchive \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$KEY_PATH" \

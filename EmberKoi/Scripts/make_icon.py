@@ -116,6 +116,24 @@ def main():
         "info": {"author": "xcode", "version": 1},
     })
 
+    # iPhone carrier app: same icon and emblem.
+    phone_assets = os.path.join(ROOT, "Phone", "Assets.xcassets")
+    phone_icon_dir = os.path.join(phone_assets, "AppIcon.appiconset")
+    os.makedirs(phone_icon_dir, exist_ok=True)
+    icon.save(os.path.join(phone_icon_dir, "AppIcon.png"), optimize=True)
+    write_json(os.path.join(phone_icon_dir, "Contents.json"), {
+        "images": [{"filename": "AppIcon.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}],
+        "info": {"author": "xcode", "version": 1},
+    })
+    phone_emblem_dir = os.path.join(phone_assets, "Emblem.imageset")
+    os.makedirs(phone_emblem_dir, exist_ok=True)
+    icon.resize((256, 256), Image.LANCZOS).save(os.path.join(phone_emblem_dir, "Emblem.png"), optimize=True)
+    write_json(os.path.join(phone_emblem_dir, "Contents.json"), {
+        "images": [{"filename": "Emblem.png", "idiom": "universal"}],
+        "info": {"author": "xcode", "version": 1},
+    })
+    write_json(os.path.join(phone_assets, "Contents.json"), {"info": {"author": "xcode", "version": 1}})
+
     r, g, b = palette["accent"]
     write_json(os.path.join(ASSETS, "AccentColor.colorset", "Contents.json"), {
         "colors": [{"idiom": "universal", "color": {"color-space": "srgb", "components": {

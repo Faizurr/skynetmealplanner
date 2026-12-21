@@ -2,7 +2,8 @@
 // NOTE: in .xcconfig files "//" starts a comment, which is why only the URL *scheme* lives here.
 
 APP_DISPLAY_NAME = EmberKoi
-APP_BUNDLE_ID = app.emberkoi.watch
+// iPhone carrier ID; the watch app is $(APP_BUNDLE_ID).watchkitapp
+APP_BUNDLE_ID = app.emberkoi
 MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 1
 

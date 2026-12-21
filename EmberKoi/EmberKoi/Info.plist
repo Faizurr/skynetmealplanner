@@ -28,9 +28,9 @@
 	<string>$(REDDIT_REDIRECT_SCHEME)</string>
 	<key>WKApplication</key>
 	<true/>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>$(APP_BUNDLE_ID)</string>
 	<key>WKRunsIndependentlyOfCompanionApp</key>
-	<true/>
-	<key>WKWatchOnly</key>
 	<true/>
 </dict>
 </plist>

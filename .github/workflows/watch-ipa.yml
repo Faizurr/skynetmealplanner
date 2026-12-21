@@ -1,0 +1,63 @@
+# Builds an unsigned EmberKoi.ipa (iPhone carrier + embedded Apple Watch app) on a free
+# GitHub-hosted Mac and publishes it on the Releases page as "EmberKoi (latest)".
+# Install it with a free sideloading tool such as WatchBridge, which signs it with your own Apple ID.
+name: Watch app – build installable IPA
+
+on:
+  push:
+    branches: [claude/serene-pascal-dinyw9, main]
+    paths: ["EmberKoi/**", ".github/workflows/watch-ipa.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-ipa
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: EmberKoi
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build (unsigned, for real devices)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project EmberKoi.xcodeproj \
+            -scheme EmberKoiPhone \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: Package IPA
+        run: |
+          app=build/Build/Products/Release-iphoneos/EmberKoi.app
+          test -d "$app/Watch/EmberKoi.app" || { echo "::error::Watch app was not embedded"; exit 1; }
+          rm -rf Payload && mkdir Payload && cp -R "$app" Payload/
+          zip -qry EmberKoi.ipa Payload
+          ls -lh EmberKoi.ipa
+          /usr/libexec/PlistBuddy -c 'Print :RedditClientID' "Payload/EmberKoi.app/Watch/EmberKoi.app/Info.plist" | grep -qv YOUR_CLIENT_ID \
+            && echo "configured=yes" >> "$GITHUB_ENV" || echo "configured=no" >> "$GITHUB_ENV"
+
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$configured" = yes ]; then status="Ready to sign in."; else status="⚠️ Reddit client ID not set yet: the app will open but can't sign in."; fi
+          gh release delete emberkoi-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create emberkoi-latest EmberKoi.ipa \
+            --target "$GITHUB_SHA" \
+            --title "EmberKoi (latest)" \
+            --notes "Apple Watch app, built $(date -u '+%Y-%m-%d %H:%M UTC') from ${GITHUB_SHA::7}. ${status}
+
+          Install: download **EmberKoi.ipa** below and open it in WatchBridge (free) with your iPhone connected by cable."
