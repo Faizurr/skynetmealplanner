@@ -15,7 +15,7 @@ jobs:
       run:
         working-directory: EmberKoi
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Toolchain
         run: xcodebuild -version && xcodebuild -showsdks | grep -i watch

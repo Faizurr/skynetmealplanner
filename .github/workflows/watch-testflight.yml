@@ -17,7 +17,7 @@ jobs:
     env:
       KEY_PATH: ${{ runner.temp }}/AuthKey.p8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check secrets
         env:
